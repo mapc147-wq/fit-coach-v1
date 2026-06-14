@@ -25,6 +25,22 @@ export interface Sesion {
   notas: string;
 }
 
+export interface Antropometria {
+  fecha: string;
+  peso: number;
+  grasa: number;
+  magra: number;
+  kgGrasa: number;
+  ffmi: number;
+  cuello: number;
+  torax: number;
+  brazo: number;
+  cintura: number;
+  cadera: number;
+  pierna: number;
+  pant: number;
+}
+
 export interface Afiliado {
   id: string;
   nombre: string;
@@ -32,8 +48,30 @@ export interface Afiliado {
   edad: number;
   peso: number;
   altura: number;
+  objetivo: string;
+  lesiones: string;
+  // Nutricion
+  actividad: number;
+  objPct: number;
+  protKg: number;
+  grasKg: number;
+  aguaKg: number;
+  calorias: number;
+  proteina: number;
+  carbs: number;
+  grasas: number;
+  agua: number;
+  tmb: number;
+  // Composicion corporal
+  ffmi: number;
+  pctGrasa: number;
+  masaMagra: number;
+  kgGrasa: number;
+  nivel: string;
+  // Plan y sesiones
   plan: { [key: string]: Ejercicio[] };
   sesiones: Sesion[];
+  antro: Antropometria[];
   created_at: string;
 }
 
@@ -43,4 +81,5 @@ export interface AfiliadoCreate {
   edad: number;
   peso: number;
   altura: number;
+  objetivo?: string;
 }

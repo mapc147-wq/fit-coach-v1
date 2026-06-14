@@ -12,14 +12,14 @@ export default function TabLayout() {
           backgroundColor: Colors.bg2,
           borderTopColor: Colors.border,
           borderTopWidth: 1,
-          height: 60,
+          height: 64,
           paddingBottom: 8,
           paddingTop: 8,
         },
         tabBarActiveTintColor: Colors.gold,
         tabBarInactiveTintColor: Colors.textSecondary,
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: 10,
           fontWeight: '600',
         },
       }}
@@ -43,21 +43,51 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="afiliados"
+        name="nutricion"
         options={{
-          title: 'Afiliados',
+          title: 'Nutrición',
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons name="fire" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="cuerpo"
+        options={{
+          title: 'Cuerpo',
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons name="human" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="calendario"
+        options={{
+          title: 'Cal.',
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons name="calendar" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="coach"
+        options={{
+          title: 'Coach',
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons name="account-group" size={size} color={color} />
           ),
         }}
       />
       <Tabs.Screen
+        name="afiliados"
+        options={{
+          href: null,  // Hide from tabs but keep accessible
+        }}
+      />
+      <Tabs.Screen
         name="perfil"
         options={{
-          title: 'Perfil',
-          tabBarIcon: ({ color, size }) => (
-            <MaterialCommunityIcons name="account-circle" size={size} color={color} />
-          ),
+          href: null,  // Hide from tabs but keep accessible
         }}
       />
     </Tabs>

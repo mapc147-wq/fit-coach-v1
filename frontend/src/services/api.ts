@@ -54,6 +54,17 @@ export const api = {
     return response.json();
   },
 
+  // Antropometría
+  async addAntropometria(afiliadoId: string, medicion: any): Promise<Afiliado> {
+    const response = await fetch(`${API_URL}/afiliados/${afiliadoId}/antro`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(medicion),
+    });
+    if (!response.ok) throw new Error('Error al agregar medición');
+    return response.json();
+  },
+
   // Cálculos
   async calcPesoSugerido(
     afiliadoId: string,
