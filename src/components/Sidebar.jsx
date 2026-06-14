@@ -15,9 +15,9 @@ export default function Sidebar({ tabs, activeTab, showTab, DB, afiliadoIdx, set
     offline: '#5C5854', error: '#D94F4F',
   }
 
-  const mainTabs = tabs.filter(t => ['inicio','sesion'].includes(t.id))
+  const mainTabs     = tabs.filter(t => ['inicio','sesion'].includes(t.id))
   const analysisTabs = tabs.filter(t => ['nutricion','antro','cal'].includes(t.id))
-  const mgmtTabs = tabs.filter(t => ['coach'].includes(t.id))
+  const mgmtTabs     = tabs.filter(t => ['editor','coach'].includes(t.id))
 
   return (
     <aside className="sidebar">
